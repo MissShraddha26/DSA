@@ -1,0 +1,145 @@
+```c
+#include <stdio.h>
+#define MAX 5
+
+int queue[MAX];
+int front = -1;
+int rear = -1;
+
+// INSERT (ENQUEUE)
+void enqueue()
+{
+    int value;
+
+    if ((rear + 1) % MAX == front)
+    {
+        printf("Queue Overflow!\n");
+    }
+    else
+    {
+        printf("Enter value: ");
+        scanf("%d", &value);
+
+        if (front == -1)
+        {
+            front = 0;
+        }
+
+        rear = (rear + 1) % MAX;
+        queue[rear] = value;
+
+        printf("Element inserted successfully.\n");
+    }
+}
+
+// DELETE (DEQUEUE)
+void dequeue()
+{
+    if (front == -1)
+    {
+        printf("Queue Underflow!\n");
+    }
+    else
+    {
+        printf("Deleted element: %d\n", queue[front]);
+
+        if (front == rear)
+        {
+            front = -1;
+            rear = -1;
+        }
+        else
+        {
+            front = (front + 1) % MAX;
+        }
+    }
+}
+
+// DISPLAY
+void display()
+{
+    int i;
+
+    if (front == -1)
+    {
+        printf("Queue is Empty!\n");
+    }
+    else
+    {
+        printf("Queue elements: ");
+
+        i = front;
+
+        while (1)
+        {
+            printf("%d ", queue[i]);
+
+            if (i == rear)
+                break;
+
+            i = (i + 1) % MAX;
+        }
+
+        printf("\n");
+    }
+}
+
+// PEEK
+void peek()
+{
+    if (front == -1)
+    {
+        printf("Queue is Empty!\n");
+    }
+    else
+    {
+        printf("Front element: %d\n", queue[front]);
+    }
+}
+
+// MAIN FUNCTION
+int main()
+{
+    int choice;
+
+    while (1)
+    {
+        printf("\n--- CIRCULAR QUEUE MENU ---\n");
+        printf("1. Enqueue (Insert)\n");
+        printf("2. Dequeue (Delete)\n");
+        printf("3. Display\n");
+        printf("4. Peek\n");
+        printf("5. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                enqueue();
+                break;
+
+            case 2:
+                dequeue();
+                break;
+
+            case 3:
+                display();
+                break;
+
+            case 4:
+                peek();
+                break;
+
+            case 5:
+                return 0;
+
+            default:
+                printf("Invalid Choice!\n");
+        }
+    }
+
+    return 0;
+}
+```
