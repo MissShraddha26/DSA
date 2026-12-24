@@ -1,1 +1,59 @@
 
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+// Structure definition
+struct Node
+{
+    int data;
+    struct Node *next;
+};
+
+int main()
+{
+    struct Node *head = NULL;
+    struct Node *newNode, *temp;
+
+    int n, i;
+
+    printf("Enter number of nodes: ");
+    scanf("%d", &n);
+
+    // Insertion at beginning
+    for (i = 0; i < n; i++)
+    {
+        newNode = (struct Node*)malloc(sizeof(struct Node));
+
+        if (newNode == NULL)
+        {
+            printf("Memory allocation failed");
+            return 1;
+        }
+
+        printf("Enter data: ");
+        scanf("%d", &newNode->data);
+
+        // New node points to the previous first node
+        newNode->next = head;
+
+        // Update head
+        head = newNode;
+    }
+
+    // Display linked list
+    printf("\nLinked List: ");
+
+    temp = head;
+
+    while (temp != NULL)
+    {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+
+    printf("NULL");
+
+    return 0;
+}
+```
